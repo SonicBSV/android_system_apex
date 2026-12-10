@@ -306,7 +306,7 @@ Result<void> PreAllocateLoopDevices(size_t num) {
   // LOOP_CTL_ADD will fail with EEXIST
   for (size_t id = start_id, cnt = 0; cnt < num; ++id) {
     int ret = ioctl(ctl_fd.get(), LOOP_CTL_ADD, id);
-    if (ret > 0) {
+    if (ret >= 0) {
       LOG(INFO) << "Pre-allocated loop device " << id;
       cnt++;
     } else if (errno == EEXIST) {
